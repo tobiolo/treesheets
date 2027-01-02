@@ -3141,6 +3141,7 @@ struct Document : Sheet {
             SetImageBM(c, vector<uint8_t>(image.data, image.data + image.size), 'I', scale);
             c->Reset();
         }
+        sys->cfg->Write("lastimage", wxString(image.name));
         UpdateLayout();
         canvas->Refresh();
     }

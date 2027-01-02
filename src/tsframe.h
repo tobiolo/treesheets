@@ -534,6 +534,12 @@ struct TSFrame : wxFrame {
         auto *imagetb = NewToolbar();
         AddToolbarLabel(imagetb, _("Image "));
         imagetb->AddControl(imagedropdown = new ImageDropdown(imagetb, "nuvola/dropdown/"));
+        auto lastimage = sys->cfg->Read("lastimage", "");
+        if (auto *image = GetEmbeddedImage(lastimage)) {
+            imagedropdown->SetStringSelection(lastimage);
+            sys->lastimage = Sheet::NewImage(
+                dd_icon_res_scale, vector<uint8_t>(image->data, image->data + image->size), 'I');
+        }
         FinishToolbar(imagetb, "imagetb", _("Image operations"));
 
         // Last, so that on narrow windows, where toolbars get cut off, it doesn't push the others
